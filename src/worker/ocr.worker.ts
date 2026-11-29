@@ -4,6 +4,7 @@ import { PDFParse } from 'pdf-parse';
 import { TesseractOcrProvider } from "../services/ocr/tesseract.provider";
 import { isOcrQualityAcceptable, isPdfAcceptable } from "../services/ocr/qualityGate";
 import { GeminiVisionOcrProvider } from "../services/ocr/gemini.provider";
+import { getFile } from "../services/s3.service";
 
 export const startOcrWorker = (RedisConnection: any) => {
     const tesseractProvider = new TesseractOcrProvider();
@@ -18,12 +19,7 @@ export const startOcrWorker = (RedisConnection: any) => {
             .where({ id: documentId })
             .update({ status: "PROCESSING" });
 
-        const response = await fetch(url);
-        if(!response.ok){
-            throw new Error(`Failed to fetch file from storage: ${response.statusText}`);
-        }
-        const arrayBuffer = await response.arrayBuffer();
-        const buffer = Buffer.from(arrayBuffer);
+        const buffer = await getFile(url);
 
         let effectiveMimeType = mimeType;
         if (!effectiveMimeType) {
@@ -36,7 +32,7 @@ export const startOcrWorker = (RedisConnection: any) => {
         }
 
         if (effectiveMimeType === 'application/pdf') {
-            const uint8Array = new Uint8Array(arrayBuffer);
+            const uint8Array = new Uint8Array(buffer);
             const parser = new PDFParse(uint8Array);
             const result = await parser.getText();
             await parser.destroy();

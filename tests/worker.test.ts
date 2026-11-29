@@ -15,10 +15,28 @@ export const getTextMock = vi.fn().mockResolvedValue({ text: VALID_PDF_TEXT });
 export const destroyMock = vi.fn().mockResolvedValue(undefined);
 
 export const extractTextFromImageMock = vi.fn().mockResolvedValue('Fallback Gemini Vision extracted text');
+export const tesseractExtractMock = vi.fn().mockResolvedValue({
+  text: 'Yeterince uzun ve net okunabilen Türkçe ders notu fotoğraf metni.',
+  confidence: 88
+});
+export const getFileMock = vi.fn().mockResolvedValue(Buffer.from('mock pdf buffer'));
 
 vi.mock('../src/services/ai/gemini.service', () => ({
   extractTextFromImage: (...args: any[]) => extractTextFromImageMock(...args),
   summarizeText: vi.fn()
+}));
+
+vi.mock('../src/services/ocr/tesseract.provider', () => ({
+  TesseractOcrProvider: class {
+    extractText = tesseractExtractMock;
+  },
+  terminateTesseract: vi.fn()
+}));
+
+vi.mock('../src/services/s3.service', () => ({
+  getFile: (...args: any[]) => getFileMock(...args),
+  uploadFile: vi.fn(),
+  deleteFile: vi.fn()
 }));
 
 vi.mock('pdf-parse', () => ({
@@ -27,14 +45,6 @@ vi.mock('pdf-parse', () => ({
     destroy = destroyMock;
   }
 }));
-
-// We mock S3 upload file stream download (worker will need to fetch the file to parse it)
-global.fetch = vi.fn().mockResolvedValue({
-    ok: true,
-    status: 200,
-    statusText: 'OK',
-    arrayBuffer: vi.fn().mockResolvedValue(Buffer.from('mock pdf buffer'))
-}) as any;
 
 
 describe('Worker Seam: OCR Processor', () => {
@@ -65,8 +75,13 @@ describe('Worker Seam: OCR Processor', () => {
     
     await ocrQueue.obliterate({ force: true });
     vi.clearAllMocks();
+    getFileMock.mockResolvedValue(Buffer.from('mock pdf buffer'));
     getTextMock.mockResolvedValue({ text: VALID_PDF_TEXT });
     extractTextFromImageMock.mockResolvedValue('Fallback Gemini Vision extracted text');
+    tesseractExtractMock.mockResolvedValue({
+      text: 'Yeterince uzun ve net okunabilen Türkçe ders notu fotoğraf metni.',
+      confidence: 88
+    });
   });
 
   it('Başarılı senaryo: PDF parse edilip veritabanı güncellenmeli', async () => {
@@ -105,6 +120,7 @@ describe('Worker Seam: OCR Processor', () => {
     const updatedDoc = await db.orm.public.Document.where({ id: doc.id }).first();
     expect(updatedDoc.status).toBe('COMPLETED');
     expect(updatedDoc.textContent).toBe(VALID_PDF_TEXT);
+    expect(getFileMock).toHaveBeenCalledWith(doc.url);
     expect(getTextMock).toHaveBeenCalled();
   });
 
@@ -189,7 +205,7 @@ describe('Worker Seam: OCR Processor', () => {
     expect(getTextMock).toHaveBeenCalledTimes(3);
   });
 
-  it('Hata senaryosu: Dosya indirilemiyorsa (fetch not ok / 404) 3 denemeden sonra FAILED statüsüne geçmeli', async () => {
+  it('Hata senaryosu: Dosya S3/R2 üzerinden indirilemiyorsa (getFile hatası) 3 denemeden sonra FAILED statüsüne geçmeli', async () => {
     const mockUser = await db.orm.public.User.create({
       email: 'worker-404@uni.edu',
       password: 'hash'
@@ -205,12 +221,7 @@ describe('Worker Seam: OCR Processor', () => {
       status: 'PENDING'
     });
 
-    (global.fetch as any).mockResolvedValue({
-      ok: false,
-      status: 404,
-      statusText: 'Not Found',
-      arrayBuffer: vi.fn().mockResolvedValue(Buffer.from('XML Error: NoSuchKey'))
-    });
+    getFileMock.mockRejectedValue(new Error('NoSuchKey: The specified key does not exist.'));
 
     let startOcrWorker = (await import('../src/worker/ocr.worker')).startOcrWorker;
     worker = startOcrWorker(redisConnection);
@@ -228,6 +239,78 @@ describe('Worker Seam: OCR Processor', () => {
     const updatedDoc = await db.orm.public.Document.where({ id: doc.id }).first();
     expect(updatedDoc.status).toBe('FAILED');
     expect(updatedDoc.textContent).toBeNull();
+    expect(getFileMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('Görsel OCR: Tesseract kalite kapısını geçtiğinde Gemini çağrılmadan COMPLETED olmalı', async () => {
+    const mockUser = await db.orm.public.User.create({
+      email: 'worker-img-ok@uni.edu',
+      password: 'hash'
+    });
+
+    const doc = await db.orm.public.Document.create({
+      title: 'clear-note.jpg',
+      url: 'https://s3/clear-note.jpg',
+      hash: 'hash-img-ok',
+      size: 200,
+      mimeType: 'image/jpeg',
+      userId: mockUser.id,
+      status: 'PENDING'
+    });
+
+    const startOcrWorker = (await import('../src/worker/ocr.worker')).startOcrWorker;
+    worker = startOcrWorker(redisConnection);
+
+    await ocrQueue.add('ocr-job', {
+      documentId: doc.id,
+      url: doc.url,
+      mimeType: 'image/jpeg'
+    });
+
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    const updatedDoc = await db.orm.public.Document.where({ id: doc.id }).first();
+    expect(updatedDoc.status).toBe('COMPLETED');
+    expect(updatedDoc.textContent).toContain('Türkçe ders notu');
+    expect(getFileMock).toHaveBeenCalledWith(doc.url);
+    expect(tesseractExtractMock).toHaveBeenCalledTimes(1);
+    expect(extractTextFromImageMock).not.toHaveBeenCalled();
+  });
+
+  it('Görsel OCR: Tesseract kalite kapısından kaldığında Gemini Vision fallback devreye girmeli', async () => {
+    const mockUser = await db.orm.public.User.create({
+      email: 'worker-img-fallback@uni.edu',
+      password: 'hash'
+    });
+
+    const doc = await db.orm.public.Document.create({
+      title: 'handwritten-note.png',
+      url: 'https://s3/handwritten-note.png',
+      hash: 'hash-img-fallback',
+      size: 200,
+      mimeType: 'image/png',
+      userId: mockUser.id,
+      status: 'PENDING'
+    });
+
+    tesseractExtractMock.mockResolvedValueOnce({ text: '???', confidence: 25 });
+
+    const startOcrWorker = (await import('../src/worker/ocr.worker')).startOcrWorker;
+    worker = startOcrWorker(redisConnection);
+
+    await ocrQueue.add('ocr-job', {
+      documentId: doc.id,
+      url: doc.url,
+      mimeType: 'image/png'
+    });
+
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    const updatedDoc = await db.orm.public.Document.where({ id: doc.id }).first();
+    expect(updatedDoc.status).toBe('COMPLETED');
+    expect(updatedDoc.textContent).toBe('Fallback Gemini Vision extracted text');
+    expect(tesseractExtractMock).toHaveBeenCalledTimes(1);
+    expect(extractTextFromImageMock).toHaveBeenCalledTimes(1);
   });
 });
 
