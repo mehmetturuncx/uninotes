@@ -67,6 +67,31 @@ describe('Auth & Invite Code API', () => {
       expect(response.status).toBe(400);
       expect(response.body).toHaveProperty('message');
     });
+
+    it('aynı davet koduyla eşzamanlı iki kayıt isteği geldiğinde yalnızca biri 201 almalı ve tek kullanıcı oluşmalı', async () => {
+      await db.orm.public.InviteCode.create({
+        code: 'RACE-INVITE-1'
+      });
+
+      const [res1, res2] = await Promise.all([
+        request(app).post('/auth/register').send({
+          email: 'racer1@uni.edu',
+          password: 'password123',
+          inviteCode: 'RACE-INVITE-1'
+        }),
+        request(app).post('/auth/register').send({
+          email: 'racer2@uni.edu',
+          password: 'password123',
+          inviteCode: 'RACE-INVITE-1'
+        })
+      ]);
+
+      const statuses = [res1.status, res2.status].sort();
+      expect(statuses).toEqual([201, 400]);
+
+      const allUsers = await db.orm.public.User.where({}).all();
+      expect(allUsers).toHaveLength(1);
+    });
   });
 
   describe('POST /auth/login', () => {

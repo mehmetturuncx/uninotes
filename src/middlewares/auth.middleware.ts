@@ -1,5 +1,6 @@
 import { type Request,type Response,type NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
+import { getJwtSecret } from '../utils/jwt';
 
 declare global {
     namespace Express {
@@ -27,9 +28,8 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction):
         res.status(401).json({message: "Unauthorized access, invalid format"});
         return;
     }
-
+    const secret = getJwtSecret();
     try{
-        const secret = process.env.JWT_SECRET || 'default_secret';
         const decoded = jwt.verify(token, secret) as unknown as {id:string; email: string; isAdmin?: boolean};
         req.user = decoded;
         next();

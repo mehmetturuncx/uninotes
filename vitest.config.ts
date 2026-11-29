@@ -10,6 +10,7 @@ export default defineConfig({
     env: {
       NODE_ENV: 'test',
       DATABASE_URL: 'postgresql://disabled:disabled@127.0.0.1:54321/prevent_production_wipe',
+      JWT_SECRET: 'test-jwt-secret-key',
     },
   },
 });
