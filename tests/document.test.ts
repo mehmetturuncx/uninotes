@@ -164,6 +164,32 @@ describe('Document Upload & Deduplication API', () => {
       expect(response.body.message).toMatch(/unsupported/i);
     });
 
+    it('Multer: 20MB sınırını aşan bir dosya yüklendiğinde 500 yerine 413 Payload Too Large dönmeli', async () => {
+      const { token } = await getAuthToken('test_oversize@uni.edu', 'CODE_OVERSIZE');
+      const oversizedBuffer = Buffer.alloc(20 * 1024 * 1024 + 1, 'a');
+
+      const response = await request(app)
+        .post('/documents/upload')
+        .set('Authorization', `Bearer ${token}`)
+        .attach('file', oversizedBuffer, 'huge-lecture-notes.pdf');
+
+      expect(response.status).toBe(413);
+      expect(response.body).toHaveProperty('message');
+    });
+
+    it('Multer: Beklenmeyen bir form alanı ile dosya gönderildiğinde 500 yerine 400 Bad Request dönmeli', async () => {
+      const { token } = await getAuthToken('test_badfield@uni.edu', 'CODE_BADFIELD');
+      const fileBuffer = Buffer.from('valid small content');
+
+      const response = await request(app)
+        .post('/documents/upload')
+        .set('Authorization', `Bearer ${token}`)
+        .attach('wrongField', fileBuffer, 'notes.pdf');
+
+      expect(response.status).toBe(400);
+      expect(response.body).toHaveProperty('message');
+    });
+
     it('Veritabanına kayıt adımı başarısız olursa S3 e yüklenen dosya telafi edilerek silinmeli (orphan file olmamalı)', async () => {
       const { token } = await getAuthToken('test_db_fail@uni.edu', 'CODE_DB_FAIL');
       const fileBuffer = Buffer.from('test db fail content');
