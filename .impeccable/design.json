@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T19:04:00Z",
+  "title": "Design System: UniNotes",
+  "extensions": {
+    "colorMeta": {
+      "banker-emerald": {
+        "role": "primary",
+        "displayName": "Banker Emerald",
+        "canonical": "oklch(42.4% 0.076 162.8)",
+        "tonalRamp": [
+          "oklch(16% 0.043 162.8)",
+          "oklch(27% 0.06 162.8)",
+          "oklch(38% 0.071 162.8)",
+          "oklch(50% 0.076 162.8)",
+          "oklch(62% 0.073 162.8)",
+          "oklch(74% 0.064 162.8)",
+          "oklch(85% 0.048 162.8)",
+          "oklch(95% 0.029 162.8)"
+        ]
+      },
+      "banker-emerald-hover": {
+        "role": "primary",
+        "displayName": "Banker Emerald Hover",
+        "canonical": "oklch(47.5% 0.085 162.8)",
+        "tonalRamp": [
+          "oklch(16% 0.048 162.8)",
+          "oklch(27% 0.067 162.8)",
+          "oklch(38% 0.079 162.8)",
+          "oklch(50% 0.085 162.8)",
+          "oklch(62% 0.082 162.8)",
+          "oklch(74% 0.071 162.8)",
+          "oklch(85% 0.054 162.8)",
+          "oklch(95% 0.032 162.8)"
+        ]
+      },
+      "emerald-mist": {
+        "role": "primary",
+        "displayName": "Emerald Mist",
+        "canonical": "oklch(90.3% 0.026 169.2)",
+        "tonalRamp": [
+          "oklch(16% 0.015 169.2)",
+          "oklch(27% 0.021 169.2)",
+          "oklch(38% 0.024 169.2)",
+          "oklch(50% 0.026 169.2)",
+          "oklch(62% 0.025 169.2)",
+          "oklch(74% 0.022 169.2)",
+          "oklch(85% 0.016 169.2)",
+          "oklch(95% 0.01 169.2)"
+        ]
+      },
+      "bookcloth-copper": {
+        "role": "secondary",
+        "displayName": "Bookcloth Copper",
+        "canonical": "oklch(51.5% 0.132 41.3)",
+        "tonalRamp": [
+          "oklch(16% 0.075 41.3)",
+          "oklch(27% 0.104 41.3)",
+          "oklch(38% 0.123 41.3)",
+          "oklch(50% 0.132 41.3)",
+          "oklch(62% 0.128 41.3)",
+          "oklch(74% 0.111 41.3)",
+          "oklch(85% 0.084 41.3)",
+          "oklch(95% 0.05 41.3)"
+        ]
+      },
+      "bookcloth-copper-hover": {
+        "role": "secondary",
+        "displayName": "Bookcloth Copper Hover",
+        "canonical": "oklch(55.9% 0.141 41.3)",
+        "tonalRamp": [
+          "oklch(16% 0.08 41.3)",
+          "oklch(27% 0.111 41.3)",
+          "oklch(38% 0.132 41.3)",
+          "oklch(50% 0.141 41.3)",
+          "oklch(62% 0.136 41.3)",
+          "oklch(74% 0.118 41.3)",
+          "oklch(85% 0.089 41.3)",
+          "oklch(95% 0.053 41.3)"
+        ]
+      },
+      "copper-blush": {
+        "role": "secondary",
+        "displayName": "Copper Blush",
+        "canonical": "oklch(93.7% 0.023 45.6)",
+        "tonalRamp": [
+          "oklch(16% 0.013 45.6)",
+          "oklch(27% 0.018 45.6)",
+          "oklch(38% 0.021 45.6)",
+          "oklch(50% 0.023 45.6)",
+          "oklch(62% 0.022 45.6)",
+          "oklch(74% 0.019 45.6)",
+          "oklch(85% 0.015 45.6)",
+          "oklch(95% 0.009 45.6)"
+        ]
+      },
+      "buckram-slate": {
+        "role": "tertiary",
+        "displayName": "Buckram Slate",
+        "canonical": "oklch(32.2% 0.042 249.3)",
+        "tonalRamp": [
+          "oklch(16% 0.024 249.3)",
+          "oklch(27% 0.033 249.3)",
+          "oklch(38% 0.039 249.3)",
+          "oklch(50% 0.042 249.3)",
+          "oklch(62% 0.041 249.3)",
+          "oklch(74% 0.035 249.3)",
+          "oklch(85% 0.027 249.3)",
+          "oklch(95% 0.016 249.3)"
+        ]
+      },
+      "buckram-slate-hover": {
+        "role": "tertiary",
+        "displayName": "Buckram Slate Hover",
+        "canonical": "oklch(36.3% 0.049 249.3)",
+        "tonalRamp": [
+          "oklch(16% 0.028 249.3)",
+          "oklch(27% 0.039 249.3)",
+          "oklch(38% 0.046 249.3)",
+          "oklch(50% 0.049 249.3)",
+          "oklch(62% 0.047 249.3)",
+          "oklch(74% 0.041 249.3)",
+          "oklch(85% 0.031 249.3)",
+          "oklch(95% 0.019 249.3)"
+        ]
+      },
+      "slate-frost": {
+        "role": "tertiary",
+        "displayName": "Slate Frost",
+        "canonical": "oklch(88.6% 0.023 248.1)",
+        "tonalRamp": [
+          "oklch(16% 0.013 248.1)",
+          "oklch(27% 0.018 248.1)",
+          "oklch(38% 0.021 248.1)",
+          "oklch(50% 0.023 248.1)",
+          "oklch(62% 0.022 248.1)",
+          "oklch(74% 0.019 248.1)",
+          "oklch(85% 0.015 248.1)",
+          "oklch(95% 0.009 248.1)"
+        ]
+      },
+      "catalog-brass": {
+        "role": "tertiary",
+        "displayName": "Catalog Brass",
+        "canonical": "oklch(72.4% 0.13 71.8)",
+        "tonalRamp": [
+          "oklch(16% 0.073 71.8)",
+          "oklch(27% 0.103 71.8)",
+          "oklch(38% 0.121 71.8)",
+          "oklch(50% 0.13 71.8)",
+          "oklch(62% 0.126 71.8)",
+          "oklch(74% 0.109 71.8)",
+          "oklch(85% 0.082 71.8)",
+          "oklch(95% 0.049 71.8)"
+        ]
+      },
+      "amber-wakeup": {
+        "role": "tertiary",
+        "displayName": "Amber Wakeup",
+        "canonical": "oklch(50.1% 0.102 66.5)",
+        "tonalRamp": [
+          "oklch(16% 0.058 66.5)",
+          "oklch(27% 0.081 66.5)",
+          "oklch(38% 0.095 66.5)",
+          "oklch(50% 0.102 66.5)",
+          "oklch(62% 0.099 66.5)",
+          "oklch(74% 0.085 66.5)",
+          "oklch(85% 0.065 66.5)",
+          "oklch(95% 0.039 66.5)"
+        ]
+      },
+      "archival-crimson": {
+        "role": "tertiary",
+        "displayName": "Archival Crimson",
+        "canonical": "oklch(40.3% 0.126 24.8)",
+        "tonalRamp": [
+          "oklch(16% 0.071 24.8)",
+          "oklch(27% 0.1 24.8)",
+          "oklch(38% 0.118 24.8)",
+          "oklch(50% 0.126 24.8)",
+          "oklch(62% 0.122 24.8)",
+          "oklch(74% 0.106 24.8)",
+          "oklch(85% 0.08 24.8)",
+          "oklch(95% 0.048 24.8)"
+        ]
+      },
+      "espresso-canvas": {
+        "role": "neutral",
+        "displayName": "Espresso Canvas",
+        "canonical": "oklch(18.4% 0.005 67.5)",
+        "tonalRamp": [
+          "oklch(16% 0.005 67.5)",
+          "oklch(27% 0.006 67.5)",
+          "oklch(38% 0.007 67.5)",
+          "oklch(50% 0.008 67.5)",
+          "oklch(62% 0.008 67.5)",
+          "oklch(74% 0.007 67.5)",
+          "oklch(85% 0.005 67.5)",
+          "oklch(95% 0.003 67.5)"
+        ]
+      },
+      "walnut-panel": {
+        "role": "neutral",
+        "displayName": "Walnut Panel",
+        "canonical": "oklch(22.5% 0.01 67.3)",
+        "tonalRamp": [
+          "oklch(16% 0.006 67.3)",
+          "oklch(27% 0.008 67.3)",
+          "oklch(38% 0.009 67.3)",
+          "oklch(50% 0.01 67.3)",
+          "oklch(62% 0.01 67.3)",
+          "oklch(74% 0.008 67.3)",
+          "oklch(85% 0.006 67.3)",
+          "oklch(95% 0.004 67.3)"
+        ]
+      },
+      "walnut-border": {
+        "role": "neutral",
+        "displayName": "Walnut Border",
+        "canonical": "oklch(33.6% 0.02 67.1)",
+        "tonalRamp": [
+          "oklch(16% 0.011 67.1)",
+          "oklch(27% 0.016 67.1)",
+          "oklch(38% 0.019 67.1)",
+          "oklch(50% 0.02 67.1)",
+          "oklch(62% 0.019 67.1)",
+          "oklch(74% 0.017 67.1)",
+          "oklch(85% 0.013 67.1)",
+          "oklch(95% 0.008 67.1)"
+        ]
+      },
+      "warm-parchment": {
+        "role": "neutral",
+        "displayName": "Warm Parchment",
+        "canonical": "oklch(93.1% 0.019 80.1)",
+        "tonalRamp": [
+          "oklch(16% 0.011 80.1)",
+          "oklch(27% 0.015 80.1)",
+          "oklch(38% 0.018 80.1)",
+          "oklch(50% 0.019 80.1)",
+          "oklch(62% 0.018 80.1)",
+          "oklch(74% 0.016 80.1)",
+          "oklch(85% 0.012 80.1)",
+          "oklch(95% 0.007 80.1)"
+        ]
+      },
+      "warm-parchment-hover": {
+        "role": "neutral",
+        "displayName": "Warm Parchment Hover",
+        "canonical": "oklch(95.7% 0.015 80.7)",
+        "tonalRamp": [
+          "oklch(16% 0.008 80.7)",
+          "oklch(27% 0.012 80.7)",
+          "oklch(38% 0.014 80.7)",
+          "oklch(50% 0.015 80.7)",
+          "oklch(62% 0.014 80.7)",
+          "oklch(74% 0.013 80.7)",
+          "oklch(85% 0.01 80.7)",
+          "oklch(95% 0.006 80.7)"
+        ]
+      },
+      "parchment-vellum": {
+        "role": "neutral",
+        "displayName": "Parchment Vellum",
+        "canonical": "oklch(89.5% 0.025 81.1)",
+        "tonalRamp": [
+          "oklch(16% 0.014 81.1)",
+          "oklch(27% 0.02 81.1)",
+          "oklch(38% 0.023 81.1)",
+          "oklch(50% 0.025 81.1)",
+          "oklch(62% 0.024 81.1)",
+          "oklch(74% 0.021 81.1)",
+          "oklch(85% 0.016 81.1)",
+          "oklch(95% 0.009 81.1)"
+        ]
+      },
+      "parchment-ink": {
+        "role": "neutral",
+        "displayName": "Parchment Ink",
+        "canonical": "oklch(19.3% 0.005 67.5)",
+        "tonalRamp": [
+          "oklch(16% 0.005 67.5)",
+          "oklch(27% 0.006 67.5)",
+          "oklch(38% 0.007 67.5)",
+          "oklch(50% 0.008 67.5)",
+          "oklch(62% 0.008 67.5)",
+          "oklch(74% 0.007 67.5)",
+          "oklch(85% 0.005 67.5)",
+          "oklch(95% 0.003 67.5)"
+        ]
+      },
+      "parchment-umber": {
+        "role": "neutral",
+        "displayName": "Parchment Umber",
+        "canonical": "oklch(38.9% 0.019 67.2)",
+        "tonalRamp": [
+          "oklch(16% 0.011 67.2)",
+          "oklch(27% 0.015 67.2)",
+          "oklch(38% 0.018 67.2)",
+          "oklch(50% 0.019 67.2)",
+          "oklch(62% 0.018 67.2)",
+          "oklch(74% 0.016 67.2)",
+          "oklch(85% 0.012 67.2)",
+          "oklch(95% 0.007 67.2)"
+        ]
+      },
+      "ivory-ink": {
+        "role": "neutral",
+        "displayName": "Ivory Ink",
+        "canonical": "oklch(95.4% 0.014 78.3)",
+        "tonalRamp": [
+          "oklch(16% 0.008 78.3)",
+          "oklch(27% 0.011 78.3)",
+          "oklch(38% 0.013 78.3)",
+          "oklch(50% 0.014 78.3)",
+          "oklch(62% 0.014 78.3)",
+          "oklch(74% 0.012 78.3)",
+          "oklch(85% 0.009 78.3)",
+          "oklch(95% 0.005 78.3)"
+        ]
+      },
+      "sandstone-ink": {
+        "role": "neutral",
+        "displayName": "Sandstone Ink",
+        "canonical": "oklch(80% 0.034 74.7)",
+        "tonalRamp": [
+          "oklch(16% 0.019 74.7)",
+          "oklch(27% 0.027 74.7)",
+          "oklch(38% 0.032 74.7)",
+          "oklch(50% 0.034 74.7)",
+          "oklch(62% 0.033 74.7)",
+          "oklch(74% 0.028 74.7)",
+          "oklch(85% 0.022 74.7)",
+          "oklch(95% 0.013 74.7)"
+        ]
+      },
+      "muted-taupe": {
+        "role": "neutral",
+        "displayName": "Muted Taupe",
+        "canonical": "oklch(65.2% 0.032 72.3)",
+        "tonalRamp": [
+          "oklch(16% 0.018 72.3)",
+          "oklch(27% 0.025 72.3)",
+          "oklch(38% 0.03 72.3)",
+          "oklch(50% 0.032 72.3)",
+          "oklch(62% 0.031 72.3)",
+          "oklch(74% 0.027 72.3)",
+          "oklch(85% 0.02 72.3)",
+          "oklch(95% 0.012 72.3)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Lowercase vault wordmark ('uninotes') at the unauthenticated entry gate."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Oversized lowercase panoramic folder pivot strip and entry-gate login or register switches."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Direct 300-weight headings on document tiles, management drawers, empty states, modals, and focal search queries."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "AI summary prose, capability descriptions, OCR text excerpts, and form input values constrained to 60ch–68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "600-weight action buttons, filter chips, form field labels, study-sheet tabs, and OCR status labels."
+      },
+      "mono-data": {
+        "displayName": "Mono Data",
+        "purpose": "Tabular-numeral MIME badges, file byte sizes, dates, SHA-256 digests, 6-char hex invite codes, and keyboard hints."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "tile-press-spring",
+        "value": "180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "3D perspective hover lift (translateY(-2px)) and active press tilt (scale(0.988) rotateX(1.6deg)) on .metro-tile surfaces."
+      },
+      {
+        "name": "panorama-slide-in",
+        "value": "260ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Horizontal stage entrance (translate3d(18px, 0, 0) to 0, opacity 0.92 to 1) when pivoting folders or opening ReaderWorkspace."
+      },
+      {
+        "name": "ocr-live-pulse",
+        "value": "1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite",
+        "purpose": "Quiet opacity breathing (1.0 to 0.45) on PENDING and PROCESSING OCR status labels."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Emerald Tile Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary full-width or block CTA in Banker Emerald with 3D perspective lift/press and right-aligned SVG action icon.",
+      "html": "<button type=\"button\" class=\"ds-btn-emerald\"><span>Kütüphaneye Gir</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-emerald { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 340px; padding: 16px 24px; background-color: var(--tile-emerald, #1e5b42); color: var(--ink-ivory, #f5efe6); font-family: var(--font-sans, \"Bricolage Grotesque\", system-ui, sans-serif); font-size: 1rem; font-weight: 600; line-height: 1.4; border: none; border-radius: 0; cursor: pointer; transform: perspective(900px) translateZ(0); transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-emerald:hover { background-color: var(--tile-emerald-hover, #246b4e); transform: perspective(900px) translateY(-2px); } .ds-btn-emerald:active { transform: perspective(900px) scale(0.988) rotateX(1.6deg); } .ds-btn-emerald:focus-visible { outline: 2px solid var(--accent-brass, #d8973c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Copper Upload-Close Toggle Tile",
+      "kind": "button",
+      "refersTo": "button-copper-toggle",
+      "description": "Command-row toggle tile in Bookcloth Copper when the upload sheet is active, pairing a lowercase 300-weight heading with a tinted sub-caption.",
+      "html": "<button type=\"button\" class=\"ds-btn-copper\"><div><div class=\"ds-btn-copper-title\">yüklemeyi kapat</div><div class=\"ds-btn-copper-sub\">PDF veya fotoğraf · maks. 20 MB</div></div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button>",
+      "css": ".ds-btn-copper { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 340px; padding: 20px 24px; text-align: left; background-color: var(--tile-copper, #a44822); color: var(--ink-ivory, #f5efe6); font-family: var(--font-sans, \"Bricolage Grotesque\", system-ui, sans-serif); border: none; border-radius: 0; cursor: pointer; transform: perspective(900px) translateZ(0); transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-copper-title { font-size: 1.5rem; font-weight: 300; line-height: 1; text-transform: lowercase; letter-spacing: -0.025em; } .ds-btn-copper-sub { margin-top: 6px; font-size: 0.75rem; font-weight: 400; color: var(--tile-copper-sub, #f8e6de); } .ds-btn-copper:hover { background-color: var(--tile-copper-hover, #b65229); transform: perspective(900px) translateY(-2px); } .ds-btn-copper:active { transform: perspective(900px) scale(0.988) rotateX(1.6deg); } .ds-btn-copper:focus-visible { outline: 2px solid var(--accent-brass, #d8973c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Parchment Secondary Action Button",
+      "kind": "button",
+      "refersTo": "button-parchment-secondary",
+      "description": "High-contrast Warm Parchment secondary action button used for batch invite copying and empty-search resets.",
+      "html": "<button type=\"button\" class=\"ds-btn-parchment\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"0\" ry=\"0\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg><span>Boş Kodları Kopyala (5)</span></button>",
+      "css": ".ds-btn-parchment { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; background-color: var(--tile-parchment, #efe7da); color: var(--tile-parchment-ink, #161412); font-family: var(--font-sans, \"Bricolage Grotesque\", system-ui, sans-serif); font-size: 0.875rem; font-weight: 600; line-height: 1.4; border: none; border-radius: 0; cursor: pointer; transform: perspective(900px) translateZ(0); transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-parchment:hover { background-color: var(--tile-parchment-hover, #f6f0e6); transform: perspective(900px) translateY(-2px); } .ds-btn-parchment:active { transform: perspective(900px) scale(0.988) rotateX(1.6deg); } .ds-btn-parchment:focus-visible { outline: 2px solid var(--accent-brass, #d8973c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Focal Search Command Input",
+      "kind": "input",
+      "refersTo": "input-search-command",
+      "description": "Full-width 2px-bordered typographic catalog search bar with Catalog Brass leading icon, light-weight query text, and tabular keyboard hint.",
+      "html": "<div class=\"ds-search-bar\"><span class=\"ds-search-icon\" aria-hidden=\"true\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg></span><input type=\"search\" class=\"ds-search-input\" placeholder=\"Tüm kütüphanede ders adı, kavram veya el yazısı OCR metni ara...\" aria-label=\"Tüm kütüphanede ders notu ara\" /><kbd class=\"ds-search-kbd\">/ veya Ctrl+K</kbd></div>",
+      "css": ".ds-search-bar { display: flex; align-items: center; width: 100%; background-color: var(--bg-walnut, #1f1b17); border: 2px solid var(--border-walnut, #3e352c); border-radius: 0; transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-search-bar:hover { border-color: var(--ink-muted, #9c8d7b); } .ds-search-bar:active { border-color: var(--accent-brass, #d8973c); } .ds-search-bar:focus-within { border-color: var(--accent-brass, #d8973c); background-color: var(--bg-walnut-elevated, #2a241e); } .ds-search-icon { display: flex; align-items: center; padding-left: 20px; padding-right: 12px; color: var(--accent-brass, #d8973c); } .ds-search-input { flex: 1; min-width: 0; padding: 20px 16px 20px 0; background: transparent; border: none; outline: none; border-radius: 0; color: var(--ink-ivory, #f5efe6); caret-color: var(--accent-brass, #d8973c); font-family: var(--font-sans, \"Bricolage Grotesque\", system-ui, sans-serif); font-size: 1.35rem; font-weight: 300; } .ds-search-input:focus-visible { outline: none; } .ds-search-input::placeholder { color: var(--ink-muted, #9c8d7b); } .ds-search-kbd { margin-right: 16px; padding: 4px 10px; background-color: var(--bg-espresso, #141210); border: 1px solid var(--border-walnut, #3e352c); border-radius: 0; color: var(--ink-muted, #9c8d7b); font-family: var(--font-mono, \"JetBrains Mono\", ui-monospace, monospace); font-variant-numeric: tabular-nums; font-size: 0.75rem; white-space: nowrap; }"
+    },
+    {
+      "name": "Panoramic Lowercase Pivot Nav",
+      "kind": "nav",
+      "refersTo": "nav-panorama-pivot",
+      "description": "Horizontal baseline-aligned lowercase Bricolage Grotesque folder shelf strip with right-edge alpha fade mask.",
+      "html": "<nav class=\"ds-panorama-nav\" aria-label=\"Klasör rafları\"><button type=\"button\" class=\"ds-pivot-item ds-pivot-active\">tüm arşiv</button><button type=\"button\" class=\"ds-pivot-item\">veri yapıları</button><button type=\"button\" class=\"ds-pivot-item\">işletim sistemleri</button><button type=\"button\" class=\"ds-pivot-item\">lineer cebir</button></nav>",
+      "css": ".ds-panorama-nav { display: flex; align-items: baseline; gap: 36px; overflow-x: auto; padding: 4px 48px 6px 0; background-color: var(--bg-espresso, #141210); scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%); mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%); } .ds-panorama-nav::-webkit-scrollbar { display: none; } .ds-pivot-item { flex-shrink: 0; background: transparent; border: none; border-radius: 0; padding: 0; font-family: var(--font-sans, \"Bricolage Grotesque\", system-ui, sans-serif); font-size: 2.35rem; font-weight: 300; line-height: 1; letter-spacing: -0.04em; text-transform: lowercase; color: var(--ink-muted, #9c8d7b); cursor: pointer; transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-pivot-item:hover { color: var(--ink-warm, #cbbba6); } .ds-pivot-item:active { color: var(--ink-ivory, #f5efe6); } .ds-pivot-item:focus-visible { outline: 2px solid var(--accent-brass, #d8973c); outline-offset: 4px; } .ds-pivot-active { font-size: 3.1rem; color: var(--ink-ivory, #f5efe6); }"
+    },
+    {
+      "name": "Catalog Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Square-edged 1px-bordered document filter strip chips that invert from dark walnut to Warm Parchment when selected.",
+      "html": "<div class=\"ds-chip-row\"><button type=\"button\" class=\"ds-chip ds-chip-selected\">AI Özeti Hazır</button><button type=\"button\" class=\"ds-chip\">PDF Notlar</button><button type=\"button\" class=\"ds-chip\">Defter Fotoğrafları</button></div>",
+      "css": ".ds-chip-row { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { padding: 6px 14px; background-color: var(--bg-walnut, #1f1b17); color: var(--ink-warm, #cbbba6); border: 1px solid var(--border-walnut, #3e352c); border-radius: 0; font-family: var(--font-sans, \"Bricolage Grotesque\", system-ui, sans-serif); font-size: 0.875rem; font-weight: 500; line-height: 1.4; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; } .ds-chip:hover { border-color: var(--ink-muted, #9c8d7b); color: var(--ink-ivory, #f5efe6); } .ds-chip:active { background-color: var(--bg-walnut-elevated, #2a241e); } .ds-chip:focus-visible { outline: 2px solid var(--accent-brass, #d8973c); outline-offset: 2px; } .ds-chip-selected, .ds-chip-selected:hover { background-color: var(--tile-parchment, #efe7da); border-color: var(--tile-parchment, #efe7da); color: var(--tile-parchment-ink, #161412); font-weight: 600; }"
+    },
+    {
+      "name": "Asymmetric Library Document Tile",
+      "kind": "card",
+      "refersTo": "tile-document-emerald",
+      "description": "State-coded Banker Emerald document tile with top-right pinstripe motif, 300-weight heading, OCR excerpt, and tabular bottom metadata strip.",
+      "html": "<button type=\"button\" class=\"ds-doc-tile\"><span class=\"ds-doc-motif\" aria-hidden=\"true\"></span><div class=\"ds-doc-top\"><h3 class=\"ds-doc-title\">Algoritma Analizi — Hafta 04 Asimptotik Karmaşıklık</h3><span class=\"ds-doc-icon-chip\" aria-hidden=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/></svg></span></div><p class=\"ds-doc-excerpt\">Master Teoremi ile böl-ve-yönet özyineleme bağıntılarının Big-O, Omega ve Theta sınırlarının türetilmesi.</p><div class=\"ds-doc-meta\"><div class=\"ds-doc-meta-left\"><span class=\"ds-doc-mime\">PDF</span><span class=\"ds-doc-size\">2.4 MB</span></div><div class=\"ds-doc-meta-right\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/></svg><span>AI Özeti Hazır</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></div></div></button>",
+      "css": ".ds-doc-tile { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; width: 100%; max-width: 520px; min-height: 236px; padding: 24px; text-align: left; background-color: var(--tile-emerald, #1e5b42); color: var(--ink-ivory, #f5efe6); border: none; border-radius: 0; font-family: var(--font-sans, \"Bricolage Grotesque\", system-ui, sans-serif); cursor: pointer; transform: perspective(900px) translateZ(0); transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-doc-tile:hover { background-color: var(--tile-emerald-hover, #246b4e); transform: perspective(900px) translateY(-2px); } .ds-doc-tile:active { transform: perspective(900px) scale(0.988) rotateX(1.6deg); } .ds-doc-tile:focus-visible { outline: 2px solid var(--accent-brass, #d8973c); outline-offset: 2px; } .ds-doc-motif { position: absolute; top: 0; right: 0; width: 112px; height: 96px; opacity: 0.15; pointer-events: none; background-image: repeating-linear-gradient(90deg, currentColor 0px, currentColor 1px, transparent 1px, transparent 7px); } .ds-doc-top { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; } .ds-doc-title { margin: 0; font-size: 1.65rem; font-weight: 300; line-height: 1.15; letter-spacing: -0.025em; } .ds-doc-icon-chip { flex-shrink: 0; display: inline-flex; padding: 6px; background-color: rgba(10, 32, 22, 0.45); color: var(--tile-emerald-sub, #cfe5dc); } .ds-doc-excerpt { position: relative; z-index: 1; margin: 12px 0 0; font-size: 0.875rem; line-height: 1.6; color: var(--tile-emerald-sub, #cfe5dc); } .ds-doc-meta { position: relative; z-index: 1; margin-top: 24px; padding-top: 14px; border-top: 1px solid rgba(245, 239, 230, 0.15); display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.75rem; } .ds-doc-meta-left { display: flex; align-items: center; gap: 8px; color: var(--tile-emerald-sub, #cfe5dc); font-family: var(--font-mono, \"JetBrains Mono\", ui-monospace, monospace); font-variant-numeric: tabular-nums; } .ds-doc-mime { padding: 2px 8px; font-weight: 600; background-color: rgba(10, 32, 22, 0.45); } .ds-doc-meta-right { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }"
+    },
+    {
+      "name": "Warm Parchment Summary Card",
+      "kind": "card",
+      "refersTo": "card-summary-parchment",
+      "description": "Signature ReaderWorkspace Warm Parchment study sheet featuring cached-summary badge, square-marker bullet blocks, and vellum SHA-256 footer.",
+      "html": "<article class=\"ds-summary-sheet\"><div class=\"ds-summary-tabs\"><button type=\"button\" class=\"ds-summary-tab ds-summary-tab-active\">AI Özet</button><button type=\"button\" class=\"ds-summary-tab\">Okunan Metin</button><button type=\"button\" class=\"ds-summary-tab\">Raf &amp; Kilit</button></div><div class=\"ds-summary-body\"><div class=\"ds-summary-head\"><h3 class=\"ds-summary-title\">akademik ders notu özeti</h3><span class=\"ds-summary-badge\">Önbellekten Anında</span></div><div class=\"ds-summary-bullet\"><span class=\"ds-summary-dot\" aria-hidden=\"true\"></span><span><strong>Sanal Bellek Sayfalama:</strong> Fiziksel çerçeveler ile mantıksal sayfalar TLB önbelleği üzerinden eşlenir.</span></div><div class=\"ds-summary-bullet\"><span class=\"ds-summary-dot\" aria-hidden=\"true\"></span><span><strong>Sayfa Hatası (Page Fault):</strong> İlgili sayfa RAM'de yoksa işletim sistemi diskten çerçeveyi yükler.</span></div></div><footer class=\"ds-summary-foot\"><span>PDF · 1.8 MB · 29 Kas 2026</span><span>SHA-256: 9f84c2e10b…</span></footer></article>",
+      "css": ".ds-summary-sheet { display: flex; flex-direction: column; width: 100%; max-width: 480px; background-color: var(--tile-parchment, #efe7da); color: var(--tile-parchment-ink, #161412); border-radius: 0; font-family: var(--font-sans, \"Bricolage Grotesque\", system-ui, sans-serif); } .ds-summary-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background-color: #e5dbca; border-bottom: 2px solid #cfc3b0; } .ds-summary-tab { padding: 12px 10px; background: transparent; border: none; border-radius: 0; font-family: inherit; font-size: 0.875rem; font-weight: 600; color: var(--tile-parchment-sub, #4c433a); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; } .ds-summary-tab:hover { color: var(--tile-parchment-ink, #161412); } .ds-summary-tab:active { background-color: var(--tile-parchment, #efe7da); } .ds-summary-tab:focus-visible { outline: 2px solid var(--accent-brass, #d8973c); outline-offset: -2px; } .ds-summary-tab-active { background-color: var(--tile-parchment, #efe7da); color: var(--tile-parchment-ink, #161412); } .ds-summary-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 12px; } .ds-summary-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #d5c9b5; } .ds-summary-title { margin: 0; font-size: 1.5rem; font-weight: 300; text-transform: lowercase; letter-spacing: -0.025em; } .ds-summary-badge { padding: 4px 10px; background-color: var(--tile-emerald, #1e5b42); color: var(--ink-ivory, #f5efe6); font-size: 0.75rem; font-weight: 600; } .ds-summary-bullet { display: flex; align-items: flex-start; gap: 10px; padding: 14px; background-color: #e6dcca; border: 1px solid #d4c7b2; font-size: 0.9375rem; line-height: 1.625; } .ds-summary-dot { flex-shrink: 0; width: 8px; height: 8px; margin-top: 8px; background-color: var(--tile-emerald, #1e5b42); } .ds-summary-foot { padding: 12px 24px; background-color: #e5dbca; border-top: 1px solid #cfc2ad; display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-mono, \"JetBrains Mono\", ui-monospace, monospace); font-variant-numeric: tabular-nums; font-size: 0.75rem; color: var(--tile-parchment-sub, #4c433a); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Panoramic Bookcloth Vault",
+    "overview": "UniNotes pairs panoramic digital tile typography with the tactile materiality of an academic reading room. Over a deep espresso canvas (`#141210`), oversized light-weight lowercase headings form horizontal navigation shelves while flat, razor-square (`0px` radius) color-field tiles in banker emerald, burnt bookcloth copper, midnight buckram slate, and warm parchment house lecture PDFs, handwritten notebook photos, and cached AI study summaries.\n\nThe interface rejects campus-portal left sidebars, dense administrative tables, rounded cards, drop shadows, glass blurs, bevels, and uppercase pre-heading eyebrows. Hierarchy comes from typographic scale contrast, asymmetric 12-column tile spans, crisp `2px` perimeter borders, and state-driven bookcloth bindings that communicate medium and asynchronous OCR pipeline status at a glance.\n\nMotion and browser chrome inhabit the same physical world. Tiles respond with a 3D perspective lift on hover and a subtle press-tilt on click (`180ms cubic-bezier(0.16, 1, 0.3, 1)`), folder and reader views slide horizontally (`260ms`), and queued OCR badges breathe quietly (`1.8s`)—all disabled under `prefers-reduced-motion: reduce`. Text selection highlights in banker emerald, the text caret and focus ring glow in catalog brass, and thin scrollbars recede into dark walnut.",
+    "keyCharacteristics": [
+      "**Zero-Radius Color-Field Geometry:** Universal `0px` corners across tiles, inputs, chips, modals, and badges, paired with flat bookcloth fills and zero shadows.",
+      "**Lowercase Panoramic Wayfinding:** Light-weight (`300`), tightly tracked (`-0.04em`) lowercase Bricolage Grotesque pivot strips replace nested sidebar trees.",
+      "**Semantic Bookcloth Coding:** Tile colors encode pipeline state and medium—emerald for AI-summarized or lead PDFs, copper for handwritten photos, slate for queued OCR jobs, parchment for standard PDFs, and crimson for failed extractions.",
+      "**Warm Parchment Study Desk:** Side-by-side reader pairing a dark document viewport on the left with a high-contrast warm parchment (`#efe7da`) AI summary and OCR sheet on the right.",
+      "**Tactile 3D Tile Kinematics:** Perspective press-tilt (`scale(0.988) rotateX(1.6deg)`) and subtle `currentColor` geometric corner textures deliver physical feedback without shadows."
+    ],
+    "rules": [
+      {
+        "name": "The State-Coded Binding Rule",
+        "body": "Document tile fills encode pipeline status and file medium in strict priority order—Archival Crimson (`#7f2323`) for `FAILED` OCR, Buckram Slate (`#223548`) for `PENDING` or `PROCESSING` jobs, Bookcloth Copper (`#a44822`) for photographed notes, Banker Emerald (`#1e5b42`) for AI-summarized or lead PDFs, and Warm Parchment (`#efe7da`) for standard completed PDFs.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted Sub-Ink Rule",
+        "body": "Secondary text and inline badges on colored tiles always use that surface's hue-tinted ink (`#cfe5dc` on emerald, `#f8e6de` on copper, `#cedbe8` on slate, `#4c433a` on parchment)—never neutral gray.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brass Signal Rule",
+        "body": "Catalog Brass (`#d8973c`) is reserved strictly for focus outlines, text carets, active search and dropzone borders, current breadcrumb location, and administrator invite controls—never as a document tile fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lowercase Panorama Rule",
+        "body": "Vault identity, panoramic folder pivots, login or register switches, empty states, modal titles, and study-sheet headings use `300`-weight lowercase Bricolage Grotesque (`-0.025em` to `-0.04em` tracking), while user-authored document titles keep natural casing at `300` weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Eyebrow Rule",
+        "body": "Never place small uppercase kickers, section counters, or category eyebrows above a heading; headings speak directly while metadata anchors the bottom strip.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Metadata Rule",
+        "body": "File sizes, MIME badges, dates, SHA-256 digests, keyboard shortcut pills, and 6-character invite codes always render in JetBrains Mono with `tabular-nums`—never use monospace for body prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Shadow Rule",
+        "body": "Never apply `box-shadow`, `drop-shadow`, glow halos, or `backdrop-filter` blur to separate layers, modals, or toasts; separate surfaces strictly with solid tonal contrast and `1px`–`2px` solid borders.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Tactile Perspective Tilt Rule",
+        "body": "Interactive tiles and primary tile buttons express physical contact via 3D perspective transforms (`perspective(900px) translateY(-2px)` on hover and `scale(0.988) rotateX(1.6deg)` on active press over `180ms cubic-bezier(0.16, 1, 0.3, 1)`), resetting to `none` under `prefers-reduced-motion: reduce`.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** enforce `0px` corner radius (`rounded.none`) across every tile, button, input, chip, badge, modal, and scrollbar.",
+      "**Do** set panoramic pivots, vault identity, empty states, and drawer or modal headings in `300`-weight lowercase Bricolage Grotesque (`-0.025em` to `-0.04em` tracking) with zero pre-heading eyebrows.",
+      "**Do** assign document tile colors strictly from the State-Coded Binding Rule (`#7f2323` failed, `#223548` queued, `#a44822` image, `#1e5b42` summarized or lead PDF, `#efe7da` standard PDF) with matching hue-tinted sub-ink.",
+      "**Do** frame inputs, focal search bars, inline management drawers, and confirmation modals with full-perimeter `2px` solid borders shifting to `#1e5b42` or `#d8973c` on focus.",
+      "**Do** format MIME badges, byte sizes, dates, SHA-256 hashes, 6-character invite codes, and keyboard hints in JetBrains Mono with `tabular-nums`.",
+      "**Do** pair 3D perspective tile hover and press transitions (`180ms cubic-bezier(0.16, 1, 0.3, 1)`) with a complete `prefers-reduced-motion: reduce` reset."
+    ],
+    "donts": [
+      "**Don't** introduce left-sidebar folder trees, multi-column file tables, or floating dropdown menus where panoramic lowercase pivots and inline walnut drawers belong.",
+      "**Don't** apply `box-shadow`, `drop-shadow`, `backdrop-filter` blur, rounded corners, or one-sided accent borders to any tile, alert, or summary block.",
+      "**Don't** use CSS gradients for button fills, hero backdrops, or gradient text—reserve CSS gradients strictly for flat `currentColor` corner motifs and the horizontal panorama edge mask.",
+      "**Don't** place small uppercase kickers, category eyebrows, or `01`–`03` section counters above headings.",
+      "**Don't** render secondary text on emerald, copper, slate, or parchment tiles in neutral gray—always use the surface's hue-tinted sub-ink token.",
+      "**Don't** substitute Unicode glyphs or emoji for interface icons; use `1.75`-stroke inline SVG line icons throughout."
+    ]
+  }
+}

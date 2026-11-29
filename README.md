@@ -1,8 +1,8 @@
-# 📚 UniNotes — Backend
+# 📚 UniNotes
 
-Üniversite öğrencileri için **davetiyeli, yazım toleranslı arama destekli, hibrit OCR/Vision işlemeli, yapay zeka özetlemeli, hiyerarşik klasörleme mimarili ve yönetici (admin) kontrollü** ortak ders notu arşivi.
+Üniversite öğrencileri için **davetiyeli, yazım toleranslı arama destekli, hibrit OCR/Vision işlemeli, yapay zeka özetlemeli, hiyerarşik klasörleme mimarili ve yönetici (admin) kontrollü** ortak ders notu kütüphanesi (Full-Stack Web Uygulaması + REST API).
 
-Frontend bu API'ye bağlanır → öğrenciler PDF/fotoğraf yükler → sistem arka planda metni çıkarır → yapay zeka ile özetler → klasörlerle organize edilir → herkes tüm notlar arasında yazım toleranslı arama yapabilir → yöneticiler davet kodlarını üretir ve kilitli içeriklere müdahale edebilir.
+Öğrenciler davet koduyla kütüphaneye katılır → PDF ders notu veya el yazısı defter fotoğrafı yükler → arka plan işçisi (BullMQ) hibrit OCR/Vision hattıyla metni çıkarır → herkes tüm arşivde yazım toleranslı arama yapabilir ve ders notlarını yan yana okuma masasında önbellekli yapay zeka özetleriyle inceleyebilir → yöneticiler tekil/toplu davet kodları üretir ve kilitli içerikleri denetler.
 
 ---
 
@@ -64,7 +64,17 @@ src/
 │   └── seed.ts                  # Başlangıç davet kodları üretimi
 └── worker/
     └── ocr.worker.ts            # BullMQ Worker — Hibrit PDF ve görsel metin çıkarma
+
+frontend/                        # React 19 + Vite 8 + Tailwind CSS v4 Web İstemcisi (Vercel)
+├── public/fonts/                # Yerel barındırılan Bricolage Grotesque & JetBrains Mono (WOFF2)
+└── src/
+    ├── App.tsx                  # Kütüphane durum orkestrasyonu, arama ve canlı OCR yoklaması
+    ├── lib/                     # API istemcisi (JWT, soğuk başlangıç tespiti), klasör ağacı yardımcıları
+    └── components/              # AuthGate, PanoramaHeader, SearchCommandBar, DocumentTiles,
+                                 # ReaderWorkspace (yan yana önizleme + AI özet), UploadPanel, AdminInvitesPanel
 ```
+
+Tasarım sistemi kararları [`DESIGN.md`](./DESIGN.md), ürün kapsamı ise [`PRODUCT.md`](./PRODUCT.md) dosyalarında belgelenmiştir.
 
 ---
 
@@ -72,8 +82,8 @@ src/
 
 | Katman | Teknoloji |
 | :--- | :--- |
-| **Runtime** | Node.js + TypeScript |
-| **Framework** | Express.js v5 (Async Native Error Handling + AppError) |
+| **Frontend** | React 19 + Vite 8 + TypeScript + Tailwind CSS v4 + Lucide Icons |
+| **Backend Runtime** | Node.js + TypeScript + Express.js v5 (Async Native Error Handling + AppError) |
 | **ORM** | Prisma v8 (Early Access) |
 | **Veritabanı** | PostgreSQL (Supabase) + `pg_trgm` + `unaccent` + Recursive CTE + Transactions |
 | **Kuyruk** | Redis (Upstash) + BullMQ |
@@ -82,7 +92,7 @@ src/
 | **Auth & RBAC** | JWT + bcryptjs + Admin Bootstrapping |
 | **Rate Limiting** | express-rate-limit (User-scoped & IP fallback) |
 | **Test** | Vitest (Testcontainers + Docker) — 132 Test |
-| **Hosting** | Render / Railway |
+| **Hosting** | Vercel (`frontend/`) + Render / Railway (Backend API & Worker) |
 
 ---
 
@@ -90,8 +100,8 @@ src/
 
 ### 1. Klonla ve bağımlılıkları kur
 ```bash
-git clone https://github.com/mehmetturuncx/uninotes-backend.git
-cd uninotes-backend
+git clone https://github.com/mehmetturuncx/uninotes.git
+cd uninotes
 npm install
 ```
 
@@ -113,11 +123,19 @@ npm run seed
 # Konsola 5 adet tek kullanımlık davet kodu düşecektir
 ```
 
-### 5. Çalıştır & Doğrula
+### 5. Backend'i çalıştır & doğrula
 ```bash
 npm run typecheck   # TypeScript tip kontrolü
 npm test            # Test paketini çalıştır (Docker gerektirir)
-npm run start       # Sunucu http://localhost:3000 adresinde ayağa kalkar
+npm run start       # API sunucusu http://localhost:3000 adresinde ayağa kalkar
+```
+
+### 6. Web arayüzünü (`frontend/`) çalıştır
+```bash
+cd frontend
+cp .env.example .env
+npm install
+npm run dev         # Arayüz http://localhost:5173 adresinde açılır
 ```
 
 ---
@@ -178,12 +196,9 @@ npm run start       # Sunucu http://localhost:3000 adresinde ayağa kalkar
 
 ---
 
-## 👥 Ekip
+## 👤 Geliştirici
 
-| Rol | Kim |
-| :--- | :--- |
-| **Backend** | [@mehmetturuncx](https://github.com/mehmetturuncx) |
-| **Frontend** | [@enesKAYA16](https://github.com/EnesKAYA16) |
+- [@mehmetturuncx](https://github.com/mehmetturuncx) — Backend & Frontend
 
 ---
 
