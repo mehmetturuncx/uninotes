@@ -13,7 +13,7 @@ Frontend bu API'ye bağlanır → öğrenciler PDF/fotoğraf yükler → sistem 
 | **Yönetici (Admin) & Bootstrapping** | Sisteme kaydolan ilk kullanıcı otomatik olarak yönetici (`isAdmin: true`) haklarını alır. Sonraki kayıtlar normal öğrenci olarak atanır. Admin yetkisi JWT payload'unda taşınır ve `adminMiddleware` ile korunur. |
 | **Yönetici Davet Kodu Yönetimi** | Yöneticiler tekil veya toplu (`{ count: 1..100 }`) 6 haneli rastgele büyük harf hex formatında davet kodları üretebilir (`POST /admin/invites`) ve tüm kodların kullanım durumlarını listeleyebilir (`GET /admin/invites`). |
 | **Admin Müdahale ve Güvenli Zorunlu Silme (Force Override)** | Adminler başkalarına ait dokümanları kilitleyebilir, taşıyabilir veya silebilir. Kilitli belge içeren bir klasör silinmek istendiğinde güvenlik gereği admin dahil herkes engellenir; ancak admin `DELETE /folders/:id?force=true` gönderirse kilit koruması atlanarak tüm alt ağaç atomik olarak silinir. |
-| **Hibrit Metin Çıkarma (OCR & Vision)** | PDF'ler ve görseller (JPG, PNG, WebP) BullMQ kuyruğuna atılır. Görseller önce `tesseract.js` ile taranır, kalite kapısını (`isOcrQualityAcceptable`) geçemezse Gemini 3.6 Flash Vision modeline fallback yapar. PDF'ler ise önce dijital metin katmanı için ayrıştırılır; taranmış, el yazılı veya bozuk PDF'ler kalite kapısını (`isPdfAcceptable`) geçemezse doğrudan Gemini Vision multimodal analizine yönlendirilir. |
+| **Hibrit Metin Çıkarma (OCR & Vision)** | PDF'ler ve görseller (JPG, PNG, WebP) BullMQ kuyruğuna atılır ve doğrudan S3/R2 SDK (`getFile`) ile özel depodan çekilir. Görseller önce `tesseract.js` ile taranır, kalite kapısını (`isOcrQualityAcceptable`) geçemezse Gemini 3.6 Flash Vision modeline fallback yapar. PDF'ler ise önce dijital metin katmanı için ayrıştırılır; taranmış, el yazılı veya bozuk PDF'ler kalite kapısını (`isPdfAcceptable`) geçemezse doğrudan Gemini Vision multimodal analizine yönlendirilir. |
 | **Yapay Zeka Destekli Özetleme** | Google Gemini 3.6 Flash entegrasyonu ile ders notları akademik asistan üslubuyla maddeler halinde özetlenir (`POST /documents/:id/summarize`). Üretilen özetler veritabanında önbelleğe alınır, tekrar eden isteklerde maliyetsiz ve anlık döner. |
 | **Kullanıcı Bazlı Rate Limiting** | AI özetleme endpoint'i kullanıcı ID (`req.user.id`) bazında 10 dakikada en fazla 5 istek ile sınırlandırılmıştır (`429 Too Many Requests`). Önbellekteki (`cached: true`) dokümanlar bu kotayı tüketmez ve limit dolsa dahi erişilebilir. |
 | **Hiyerarşik Klasör Yönetimi** | Kök dizin veya sonsuz derinlikte iç içe klasör yapısı. Döngüsel bağımlılık koruması (cycle detection) sayesinde bir klasör kendisinin veya alt klasörlerinin içine taşınamaz. |
@@ -23,7 +23,7 @@ Frontend bu API'ye bağlanır → öğrenciler PDF/fotoğraf yükler → sistem 
 | **Ortak Arşiv** | Tüm kullanıcılar tüm notları görebilir ve arayabilir. Silme yetkisi dosya sahibinde veya yöneticidedir. |
 | **Dosya Deduplication** | SHA-256 hash kontrolü ile aynı dosyanın tekrar yüklenmesi engellenir (`409 Conflict`). |
 | **Backend Proxy Stream** | Dosyalar Cloudflare R2'den backend üzerinden sunulur; `r2.dev` domain engellemelerinden etkilenmez. |
-| **Merkezi AppError Mimarisi** | Express 5 uyumlu merkezi `AppError` ve global error middleware yapısı. Tüm controller operasyonel hataları standart `{ message }` JSON formatında döner; 500 hatalarında hassas veriler maskelenir ve terminalde loglanır. |
+| **Merkezi Hata Mimarisi** | Express 5 uyumlu merkezi `AppError`, `MulterError` (`413 Payload Too Large` / `400`) ve global error middleware yapısı. Tüm operasyonel hatalar standart `{ message }` JSON formatında döner; 500 hatalarında hassas veriler maskelenir ve terminalde loglanır. |
 
 ---
 
@@ -46,6 +46,8 @@ src/
 │   └── folder.routes.ts         # Klasör oluşturma, listeleme, taşıma (cycle guard) ve cascade silme (CTE + Tx)
 ├── schemas/
 │   └── auth.schema.ts           # Zod doğrulama şemaları
+├── utils/
+│   └── jwt.ts                   # Fail-closed JWT_SECRET doğrulaması (getJwtSecret)
 ├── services/
 │   ├── s3.service.ts            # Cloudflare R2 (S3 uyumlu) upload/delete/get
 │   ├── ai/                      # Merkezi AI altyapısı (Vision OCR & Summarization)
@@ -79,7 +81,7 @@ src/
 | **Depolama** | Cloudflare R2 (S3 uyumlu) |
 | **Auth & RBAC** | JWT + bcryptjs + Admin Bootstrapping |
 | **Rate Limiting** | express-rate-limit (User-scoped & IP fallback) |
-| **Test** | Vitest (Testcontainers + Docker) — 117 Test |
+| **Test** | Vitest (Testcontainers + Docker) — 132 Test |
 | **Hosting** | Render / Railway |
 
 ---
@@ -111,10 +113,11 @@ npm run seed
 # Konsola 5 adet tek kullanımlık davet kodu düşecektir
 ```
 
-### 5. Çalıştır
+### 5. Çalıştır & Doğrula
 ```bash
-npm run start
-# Sunucu http://localhost:3000 adresinde ayağa kalkar
+npm run typecheck   # TypeScript tip kontrolü
+npm test            # Test paketini çalıştır (Docker gerektirir)
+npm run start       # Sunucu http://localhost:3000 adresinde ayağa kalkar
 ```
 
 ---
@@ -157,7 +160,8 @@ npm run start
 
 ## 🔒 Güvenlik & Güvenilirlik
 
-- **JWT (1 saat ömür):** Tüm korumalı uçlarda `Authorization: Bearer <token>` zorunlu (dosya görüntüleme ucunda tarayıcı önizleme uyumluluğu için `?token=` parametresi de desteklenir).
+- **JWT (1 saat ömür) & Fail-Closed Secret:** Tüm korumalı uçlarda `Authorization: Bearer <token>` zorunludur (dosya görüntüleme uyumluluğu için `?token=` parametresi de desteklenir). `JWT_SECRET` tanımlı değilse uygulama varsayılan bir anahtara düşmez, fail-closed davranarak işlemi reddeder.
+- **Atomik Davet Kodu Koruması:** Eşzamanlı kayıt isteklerinde aynı tek kullanımlık davet kodunun birden fazla kez tüketilmesini önlemek için atomik `UPDATE ... RETURNING` kilidi ve hata anında telafi edici geri alma (rollback) uygulanır.
 - **Yönetici Kontrolü (`adminMiddleware`):** `/admin` rotaları ve admin müdahale işlemleri strictly admin kontrolü altındadır (`403 Forbidden`).
 - **Kullanıcı Bazlı Rate Limiting:**
   - Kayıt: 15 dk'da max 5 deneme.
@@ -167,7 +171,7 @@ npm run start
   - `DELETE /documents/:id`: Yalnızca belge sahibi veya Admin silebilir (`403 Forbidden`).
   - `PATCH /documents/:id/folder`: Kilitli dokümanlar sahibi veya Admin haricinde taşınamaz (`403 Forbidden`).
   - `DELETE /folders/:id`: Alt ağaçta kilitli tek bir belge bile varsa klasör silme işlemi iptal edilir (`400 Bad Request`). Sadece Admin `?force=true` parametresiyle bu korumayı aşabilir.
-- **Veritabanı Transaction Güvencesi:** Klasör silme işlemleri PostgreSQL Transaction (`BEGIN`/`COMMIT`/`ROLLBACK`) bloğu altında çalışır; fiziksel S3 silme işlemleri sadece veritabanı başarıyla commit edildikten sonra tetiklenir.
+- **Veritabanı Transaction & Rollback Güvencesi:** Klasör silme işlemleri PostgreSQL Transaction (`BEGIN`/`COMMIT`/`ROLLBACK`) bloğu altında çalışır; fiziksel S3 silme işlemleri sadece veritabanı başarıyla commit edildikten sonra tetiklenir. Dosya yükleme sırasında DB veya kuyruk adımı başarısız olursa S3'e yüklenen yetim dosyalar otomatik olarak geri silinir.
 - **Döngüsel Bağımlılık Koruması (Cycle Detection):** Bir klasörün kendisinin veya alt klasörlerinin altına taşınması engellenir.
 - **Hash Deduplication:** Aynı dosyanın tekrar yüklenmesi SHA-256 ile engellenir (`409 Conflict`).
 - **Connection Leak Koruması:** Transaction ve pool client bağlantılarında `try/finally { client.release(); }` garantisi.

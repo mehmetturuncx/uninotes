@@ -47,5 +47,6 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "esModuleInterop": true
-  }
+  },
+  "exclude":["node_modules","migrations"]
 }
