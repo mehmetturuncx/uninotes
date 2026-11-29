@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg-espresso: #141210;
+  --bg-walnut: #1f1b17;
+  --bg-walnut-elevated: #2a241e;
+  --border-walnut: #3e352c;
+
+  --tile-emerald: #1e5b42;
+  --tile-emerald-hover: #246b4e;
+  --tile-emerald-sub: #cfe5dc;
+
+  --tile-copper: #a44822;
+  --tile-copper-hover: #b65229;
+  --tile-copper-sub: #f8e6de;
+
+  --tile-parchment: #efe7da;
+  --tile-parchment-hover: #f6f0e6;
+  --tile-parchment-ink: #161412;
+  --tile-parchment-sub: #4c433a;
+
+  --tile-slate: #223548;
+  --tile-slate-hover: #294057;
+  --tile-slate-sub: #cedbe8;
+
+  --tile-amber: #8a5614;
+  --tile-crimson: #7f2323;
+
+  --ink-ivory: #f5efe6;
+  --ink-warm: #cbbba6;
+  --ink-muted: #9c8d7b;
+  --accent-brass: #d8973c;
+
+  --font-sans: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html {
+  background-color: var(--bg-espresso);
+  color: var(--ink-ivory);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-color: #463c32 #141210;
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-espresso);
+  color: var(--ink-ivory);
+  caret-color: var(--accent-brass);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--tile-emerald);
+  color: var(--ink-ivory);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-espresso);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #463c32;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #615346;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+.tabular-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Metro geometric corner motifs (SVG data textures, zero bevels) */
+.motif-dots {
+  background-image: radial-gradient(currentColor 1.25px, transparent 1.25px);
+  background-size: 9px 9px;
+}
+
+.motif-pinstripe {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0px,
+    currentColor 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+.motif-slash {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    currentColor 0px,
+    currentColor 1.25px,
+    transparent 1.25px,
+    transparent 8px
+  );
+}
+
+/* Signature Metro 3D tile press & tilt */
+.metro-tile {
+  position: relative;
+  transform: perspective(900px) translateZ(0);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.metro-tile:hover {
+  transform: perspective(900px) translateY(-2px);
+}
+
+.metro-tile:active {
+  transform: perspective(900px) scale(0.988) rotateX(1.6deg);
+}
+
+/* Panoramic horizontal strip with right-edge bleed fade and hidden scrollbars */
+.panorama-strip {
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+}
+
+.panorama-strip::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes panoramaSlideIn {
+  from {
+    opacity: 0.92;
+    transform: translate3d(18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panorama-stage {
+  animation: panoramaSlideIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes tilePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.status-live-pulse {
+  animation: tilePulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metro-tile,
+  .metro-tile:hover,
+  .metro-tile:active {
+    transition: none;
+    transform: none;
+  }
+
+  .panorama-stage,
+  .status-live-pulse {
+    animation: none;
+  }
+}

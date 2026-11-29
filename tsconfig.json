@@ -48,5 +48,5 @@
     "resolveJsonModule": true,
     "esModuleInterop": true
   },
-  "exclude":["node_modules","migrations"]
+  "exclude":["node_modules","migrations","frontend"]
 }
