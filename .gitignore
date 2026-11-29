@@ -3,3 +3,5 @@ dist/
 .env
 __pycache__/
 graphify-out/
+.scratch/
+.impeccable/reference/
