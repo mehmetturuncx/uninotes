@@ -499,8 +499,8 @@ export function App() {
                     strokeWidth={1.75}
                   />
                   <div>
-                    <h3 className="text-2xl font-light lowercase text-[#F5EFE6]">
-                      ders notunu kalıcı olarak sil
+                    <h3 className="text-2xl font-light text-[#F5EFE6]">
+                      Ders Notunu Kalıcı Olarak Sil
                     </h3>
                     <p className="mt-2 text-sm text-[#CBBBA6] leading-relaxed">
                       <strong className="text-[#F5EFE6]">{confirmModal.doc.title}</strong> hem
@@ -536,10 +536,10 @@ export function App() {
                     strokeWidth={1.75}
                   />
                   <div>
-                    <h3 className="text-2xl font-light lowercase text-[#F5EFE6]">
+                    <h3 className="text-2xl font-light text-[#F5EFE6]">
                       {confirmModal.lockedBlocked
-                        ? 'klasörde kilitli belgeler bulundu'
-                        : 'klasörü ve alt ağacını sil'}
+                        ? 'Klasörde Kilitli Belgeler Bulundu'
+                        : 'Klasörü ve Alt Ağacını Sil'}
                     </h3>
                     <p className="mt-2 text-sm text-[#CBBBA6] leading-relaxed">
                       {confirmModal.lockedBlocked ? (

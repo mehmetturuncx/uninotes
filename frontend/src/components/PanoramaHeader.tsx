@@ -143,8 +143,8 @@ export const PanoramaHeader: React.FC<PanoramaHeaderProps> = ({
             <div className="w-8 h-8 bg-[#1E5B42] flex items-center justify-center text-[#F5EFE6]">
               <BookOpen className="w-4 h-4" strokeWidth={1.75} />
             </div>
-            <span className="text-xl font-semibold tracking-[-0.03em] lowercase text-[#F5EFE6]">
-              uninotes
+            <span className="text-xl font-semibold tracking-[-0.03em] text-[#F5EFE6]">
+              UniNotes
             </span>
           </button>
 
@@ -190,7 +190,7 @@ export const PanoramaHeader: React.FC<PanoramaHeaderProps> = ({
         <div className="pt-3.5 flex flex-wrap items-center justify-between gap-3">
           {breadcrumb.length > 0 && activeNode ? (
             <nav
-              aria-label="Klasör konumu"
+              aria-label="Klasör Konumu"
               className="flex flex-wrap items-center gap-2 text-sm text-[#9C8D7B]"
             >
               <button
@@ -200,14 +200,14 @@ export const PanoramaHeader: React.FC<PanoramaHeaderProps> = ({
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#CBBBA6] hover:text-[#F5EFE6] bg-[#1F1B17] border border-[#3E352C] px-2.5 py-1 mr-1 cursor-pointer"
               >
                 <CornerLeftUp className="w-3.5 h-3.5" strokeWidth={1.75} />
-                <span>üst raf</span>
+                <span>Üst Raf</span>
               </button>
               <button
                 type="button"
                 onClick={() => onSelectFolder(null)}
-                className="hover:text-[#F5EFE6] transition-colors cursor-pointer lowercase"
+                className="hover:text-[#F5EFE6] transition-colors cursor-pointer"
               >
-                tüm arşiv
+                Tüm Arşiv
               </button>
               {breadcrumb.map((node) => (
                 <React.Fragment key={node.id}>
@@ -215,7 +215,7 @@ export const PanoramaHeader: React.FC<PanoramaHeaderProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectFolder(node.id)}
-                    className={`transition-colors cursor-pointer lowercase ${
+                    className={`transition-colors cursor-pointer ${
                       node.id === activeFolderId
                         ? 'text-[#D8973C] font-semibold'
                         : 'hover:text-[#F5EFE6]'
@@ -227,8 +227,8 @@ export const PanoramaHeader: React.FC<PanoramaHeaderProps> = ({
               ))}
             </nav>
           ) : (
-            <span className="text-xs text-[#9C8D7B] lowercase">
-              kök arşiv · ortak klasör rafları
+            <span className="text-xs text-[#9C8D7B]">
+              Kök Arşiv · Ortak klasör rafları
             </span>
           )}
 
@@ -263,20 +263,20 @@ export const PanoramaHeader: React.FC<PanoramaHeaderProps> = ({
           </div>
         </div>
 
-        {/* Full-Width Unobstructed Metro Panoramic Lowercase Folder Pivot Strip */}
+        {/* Full-Width Unobstructed Metro Panoramic Folder Pivot Strip */}
         <div className="pt-3 w-full">
           <div className="panorama-strip w-full flex items-baseline gap-7 sm:gap-11 overflow-x-auto pb-1 pr-12">
             {activeNode ? (
-              <h1 className="shrink-0 text-[2.1rem] sm:text-5xl lg:text-[3.65rem] font-light tracking-[-0.04em] leading-none lowercase text-[#F5EFE6]">
+              <h1 className="shrink-0 text-[2.1rem] sm:text-5xl lg:text-[3.65rem] font-light tracking-[-0.04em] leading-none text-[#F5EFE6]">
                 {activeNode.name}
               </h1>
             ) : (
               <button
                 type="button"
                 onClick={() => onSelectFolder(null)}
-                className="shrink-0 text-[2.1rem] sm:text-5xl lg:text-[3.65rem] font-light tracking-[-0.04em] leading-none lowercase text-[#F5EFE6] cursor-pointer"
+                className="shrink-0 text-[2.1rem] sm:text-5xl lg:text-[3.65rem] font-light tracking-[-0.04em] leading-none text-[#F5EFE6] cursor-pointer"
               >
-                tüm arşiv
+                Tüm Arşiv
               </button>
             )}
 
@@ -287,7 +287,7 @@ export const PanoramaHeader: React.FC<PanoramaHeaderProps> = ({
                   key={folder.id}
                   type="button"
                   onClick={() => onSelectFolder(folder.id)}
-                  className="shrink-0 text-2xl sm:text-4xl lg:text-[2.9rem] font-light tracking-[-0.04em] leading-none lowercase text-[#6E6256] hover:text-[#CBBBA6] transition-colors cursor-pointer"
+                  className="shrink-0 text-2xl sm:text-4xl lg:text-[2.9rem] font-light tracking-[-0.04em] leading-none text-[#6E6256] hover:text-[#CBBBA6] transition-colors cursor-pointer"
                 >
                   {folder.name}
                 </button>
@@ -336,7 +336,7 @@ export const PanoramaHeader: React.FC<PanoramaHeaderProps> = ({
                 {activeNode && (
                   <option value="current">Mevcut klasörün içine ({activeNode.name})</option>
                 )}
-                <option value="root">Kök Arşiv (En üst raf)</option>
+                <option value="root">Kök Arşiv (En Üst Raf)</option>
                 {flatOrdered
                   .filter((f) => f.id !== activeFolderId)
                   .map((f) => (
@@ -403,7 +403,7 @@ export const PanoramaHeader: React.FC<PanoramaHeaderProps> = ({
                 onChange={(e) => setEditParentId(e.target.value)}
                 className="w-full bg-[#141210] border-2 border-[#463D34] focus:border-[#1E5B42] px-3.5 py-2.5 text-sm text-[#F5EFE6] outline-none"
               >
-                <option value="__ROOT__">Kök Arşiv (En üst raf)</option>
+                <option value="__ROOT__">Kök Arşiv (En Üst Raf)</option>
                 {flatOrdered
                   .filter((f) => !forbiddenMoveTargets.has(f.id))
                   .map((f) => (

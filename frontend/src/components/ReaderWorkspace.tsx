@@ -255,8 +255,8 @@ export const ReaderWorkspace: React.FC<ReaderWorkspaceProps> = ({
                 {document.summary ? (
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#D5C9B5]">
-                      <h3 className="text-2xl font-light lowercase text-[#161412]">
-                        akademik ders notu özeti
+                      <h3 className="text-2xl font-light text-[#161412]">
+                        Akademik Ders Notu Özeti
                       </h3>
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-semibold px-2.5 py-1 bg-[#1E5B42] text-[#F5EFE6]">
@@ -311,8 +311,8 @@ export const ReaderWorkspace: React.FC<ReaderWorkspaceProps> = ({
                   </div>
                 ) : (
                   <div className="space-y-5">
-                    <h3 className="text-2xl sm:text-3xl font-light lowercase text-[#161412]">
-                      bu ders notunu maddeler halinde özetle
+                    <h3 className="text-2xl sm:text-3xl font-light text-[#161412]">
+                      Bu ders notunu maddeler halinde özetle
                     </h3>
                     <p className="text-sm leading-relaxed text-[#4C433A]">
                       Gemini Flash modeli yalnızca bu ders notundaki kavramlara, formüllere ve
@@ -362,8 +362,8 @@ export const ReaderWorkspace: React.FC<ReaderWorkspaceProps> = ({
             {/* Tab 2: Extracted OCR Text */}
             {activeTab === 'ocr' && (
               <div className="p-6 sm:p-7 flex-1 overflow-y-auto max-h-[600px] space-y-3">
-                <h3 className="text-2xl font-light lowercase text-[#161412]">
-                  ayıklanan tam metin (ocr / vision)
+                <h3 className="text-2xl font-light text-[#161412]">
+                  Ayıklanan Tam Metin (OCR / Vision)
                 </h3>
                 {document.textContent ? (
                   <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#2A241E] bg-[#E5DBCA] border border-[#CFC2AD] p-4">
@@ -383,8 +383,8 @@ export const ReaderWorkspace: React.FC<ReaderWorkspaceProps> = ({
             {activeTab === 'manage' && (
               <div className="p-6 sm:p-7 flex-1 space-y-6 overflow-y-auto max-h-[600px]">
                 <form onSubmit={handleFolderSave} className="space-y-3">
-                  <h3 className="text-2xl font-light lowercase text-[#161412]">
-                    klasör konumu &amp; koruma
+                  <h3 className="text-2xl font-light text-[#161412]">
+                    Klasör Konumu &amp; Koruma
                   </h3>
 
                   <label

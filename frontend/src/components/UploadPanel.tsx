@@ -138,8 +138,8 @@ export const UploadPanel: React.FC<UploadPanelProps> = ({
         <div className="lg:col-span-5 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-2xl font-light lowercase text-[#F5EFE6]">
-                arşive yeni kayıt ekle
+              <h2 className="text-2xl font-light text-[#F5EFE6]">
+                Arşive Yeni Kayıt Ekle
               </h2>
               <button
                 type="button"
