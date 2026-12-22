@@ -65,6 +65,51 @@ describe('Document Upload & Deduplication API', () => {
       expect(response.body.document).toHaveProperty('folderId', folder.id);
     });
 
+    it('Türkçe karakter içeren dosya adları bozulmadan (UTF-8) kaydedilmeli ve aranabilmeli', async () => {
+      const { token } = await getAuthToken('test_tr_filename@uni.edu', 'CODE_TR_1');
+      const fileBuffer = Buffer.from('turkce dosya adi icerigi');
+      const turkishFilename = 'Ekran görüntüsü_ İğne ve Şeker Çizimi 2026.pdf';
+
+      const response = await request(app)
+        .post('/documents/upload')
+        .set('Authorization', `Bearer ${token}`)
+        .attach('file', fileBuffer, turkishFilename);
+
+      expect(response.status).toBe(201);
+      expect(response.body.document.title).toBe(turkishFilename);
+      expect(uploadFileMock).toHaveBeenCalledWith(
+        expect.any(Buffer),
+        turkishFilename,
+        'application/pdf'
+      );
+
+      const savedDoc = await db.orm.public.Document.where({ id: response.body.document.id }).first();
+      expect(savedDoc?.title).toBe(turkishFilename);
+
+      const searchRes = await request(app)
+        .get('/documents/search')
+        .query({ q: 'görüntüsü' })
+        .set('Authorization', `Bearer ${token}`);
+
+      expect(searchRes.status).toBe(200);
+      expect(searchRes.body.results.some((doc: any) => doc.id === response.body.document.id)).toBe(true);
+    });
+
+    it('NFD (macOS) biçimindeki Türkçe dosya adları NFC olarak normalize edilmeli', async () => {
+      const { token } = await getAuthToken('test_nfd_filename@uni.edu', 'CODE_TR_2');
+      const fileBuffer = Buffer.from('nfd dosya adi icerigi');
+      const nfdFilename = 'Kariyer Yo\u0308netimi ve Mu\u0308lakat.pdf';
+      const expectedNfc = 'Kariyer Yönetimi ve Mülakat.pdf';
+
+      const response = await request(app)
+        .post('/documents/upload')
+        .set('Authorization', `Bearer ${token}`)
+        .attach('file', fileBuffer, nfdFilename);
+
+      expect(response.status).toBe(201);
+      expect(response.body.document.title).toBe(expectedNfc);
+    });
+
     it('Var olmayan bir folderId ile yükleme yapılmaya çalışıldığında 404 dönmeli', async () => {
       const { token } = await getAuthToken('test_folder_invalid@uni.edu', 'CODE_FOLDER_2');
       const fileBuffer = Buffer.from('gecersiz klasor testi');
