@@ -78,8 +78,8 @@ export const AdminInvitesPanel: React.FC<AdminInvitesPanelProps> = ({
       <div className="bg-[#1F1B17] border-2 border-[#D8973C] p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#3E352C] pb-5">
           <div>
-            <h2 className="text-3xl font-light lowercase text-[#F5EFE6]">
-              yönetici davet kodu masası
+            <h2 className="text-3xl font-light text-[#F5EFE6]">
+              Yönetici Davet Kodu Masası
             </h2>
             <p className="mt-1.5 text-sm text-[#CBBBA6]">
               Sınıf arkadaşlarınızın kütüphaneye katılması için tek kullanımlık 6 haneli davet

@@ -92,8 +92,8 @@ export const SearchCommandBar: React.FC<SearchCommandBarProps> = ({
           }`}
         >
           <div>
-            <div className="text-xl sm:text-2xl font-light lowercase leading-none">
-              {uploadOpen ? 'yüklemeyi kapat' : 'ders notu yükle'}
+            <div className="text-xl sm:text-2xl font-light leading-none">
+              {uploadOpen ? 'Yüklemeyi Kapat' : 'Ders Notu Yükle'}
             </div>
             <div className="text-xs text-[#CFE5DC] mt-1.5">
               PDF veya fotoğraf · maks. 20 MB

@@ -181,7 +181,7 @@ export const DocumentTiles: React.FC<DocumentTilesProps> = ({
     return (
       <section
         aria-busy="true"
-        aria-label="Belgeler yükleniyor"
+        aria-label="Belgeler Yükleniyor"
         className="max-w-[1440px] mx-auto px-5 sm:px-9 lg:px-12 pb-16"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -218,7 +218,7 @@ export const DocumentTiles: React.FC<DocumentTilesProps> = ({
               className="metro-tile bg-[#26201A] hover:bg-[#332B23] border border-[#3E352C] p-4 text-left flex flex-col justify-between min-h-[108px] cursor-pointer"
             >
               <div className="flex items-start justify-between gap-2">
-                <span className="text-xl font-light lowercase tracking-[-0.02em] text-[#F5EFE6] leading-tight line-clamp-2">
+                <span className="text-xl font-light tracking-[-0.02em] text-[#F5EFE6] leading-tight line-clamp-2">
                   {folder.name}
                 </span>
                 <Folder className="w-4 h-4 text-[#D8973C] shrink-0 mt-1" strokeWidth={1.75} />
@@ -240,10 +240,10 @@ export const DocumentTiles: React.FC<DocumentTilesProps> = ({
       {documents.length === 0 ? (
         <div className="bg-[#1F1B17] border-2 border-[#3E352C] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8">
-            <h2 className="text-3xl sm:text-4xl font-light lowercase text-[#F5EFE6]">
+            <h2 className="text-3xl sm:text-4xl font-light text-[#F5EFE6]">
               {isSearchMode
                 ? `"${searchQuery}" için eşleşen ders notu bulunamadı`
-                : 'bu rafta henüz ders notu yok'}
+                : 'Bu rafta henüz ders notu yok'}
             </h2>
             <p className="mt-3 text-base text-[#CBBBA6] max-w-[60ch] leading-relaxed">
               {isSearchMode

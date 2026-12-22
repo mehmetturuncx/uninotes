@@ -82,8 +82,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             <div className="w-11 h-11 sm:w-14 sm:h-14 bg-[#1E5B42] flex items-center justify-center text-[#F5EFE6] shrink-0">
               <BookOpen className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={1.75} />
             </div>
-            <h1 className="text-5xl sm:text-6xl lg:text-[4.75rem] font-light tracking-[-0.04em] leading-[0.95] lowercase text-[#F5EFE6]">
-              uninotes
+            <h1 className="text-5xl sm:text-6xl lg:text-[4.75rem] font-light tracking-[-0.04em] leading-[0.95] text-[#F5EFE6]">
+              UniNotes
             </h1>
           </div>
 
@@ -105,13 +105,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   setMode('login');
                   setError(null);
                 }}
-                className={`whitespace-nowrap text-2xl sm:text-4xl font-light tracking-[-0.03em] lowercase transition-colors cursor-pointer ${
+                className={`whitespace-nowrap text-2xl sm:text-4xl font-light tracking-[-0.03em] transition-colors cursor-pointer ${
                   mode === 'login'
                     ? 'text-[#F5EFE6]'
                     : 'text-[#8B7D6B] hover:text-[#CBBBA6]'
                 }`}
               >
-                giriş yap
+                Giriş Yap
               </button>
               <button
                 type="button"
@@ -119,13 +119,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   setMode('register');
                   setError(null);
                 }}
-                className={`whitespace-nowrap text-2xl sm:text-4xl font-light tracking-[-0.03em] lowercase transition-colors cursor-pointer ${
+                className={`whitespace-nowrap text-2xl sm:text-4xl font-light tracking-[-0.03em] transition-colors cursor-pointer ${
                   mode === 'register'
                     ? 'text-[#F5EFE6]'
                     : 'text-[#8B7D6B] hover:text-[#CBBBA6]'
                 }`}
               >
-                davetle kayıt
+                Davetle Kayıt
               </button>
             </div>
 
@@ -285,8 +285,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               className="motif-pinstripe absolute top-0 right-0 w-36 h-24 text-[#F5EFE6] opacity-15 pointer-events-none"
             />
             <div className="flex items-start justify-between gap-4">
-              <h2 className="text-2xl sm:text-[1.65rem] font-light tracking-[-0.02em] lowercase text-[#F5EFE6]">
-                yazım toleranslı katalog araması
+              <h2 className="text-2xl sm:text-[1.65rem] font-light tracking-[-0.02em] text-[#F5EFE6]">
+                Yazım Toleranslı Katalog Araması
               </h2>
               <FileSearch className="w-6 h-6 text-[#CFE5DC] shrink-0" strokeWidth={1.75} />
             </div>
@@ -302,8 +302,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               className="motif-dots absolute top-2 right-2 w-24 h-24 text-[#F5EFE6] opacity-20 pointer-events-none"
             />
             <div className="flex items-start justify-between gap-3">
-              <h2 className="text-xl sm:text-2xl font-light tracking-[-0.02em] lowercase text-[#F5EFE6]">
-                hibrit ocr &amp; el yazısı okuma
+              <h2 className="text-xl sm:text-2xl font-light tracking-[-0.02em] text-[#F5EFE6]">
+                Hibrit OCR &amp; El Yazısı Okuma
               </h2>
               <ScanText className="w-5 h-5 text-[#F8E6DE] shrink-0" strokeWidth={1.75} />
             </div>
@@ -319,8 +319,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               className="motif-slash absolute top-2 right-2 w-24 h-24 text-[#161412] opacity-10 pointer-events-none"
             />
             <div className="flex items-start justify-between gap-3">
-              <h2 className="text-xl sm:text-2xl font-light tracking-[-0.02em] lowercase text-[#161412]">
-                önbellekli akademik özet
+              <h2 className="text-xl sm:text-2xl font-light tracking-[-0.02em] text-[#161412]">
+                Önbellekli Akademik Özet
               </h2>
               <Sparkles className="w-5 h-5 text-[#1E5B42] shrink-0" strokeWidth={1.75} />
             </div>
