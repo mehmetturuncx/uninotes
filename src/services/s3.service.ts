@@ -21,9 +21,17 @@ export const uploadFile = async (fileBuffer: Buffer, fileName: string, mimeType:
     throw new Error('S3_BUCKET_NAME environment variable is not set!');
   }
 
-  // Aynı isimli dosyaların üstüne yazmasını önlemek için ismin başına rastgele string ekliyoruz
+  // Aynı isimli dosyaların üstüne yazmasını önlemek ve R2/S3 anahtarını URL-güvenli ASCII tutmak için
   const uniquePrefix = crypto.randomBytes(4).toString('hex');
-  const uniqueFileName = `${uniquePrefix}-${fileName.replace(/\s+/g, '_')}`;
+  const safeFileName =
+    fileName
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/ı/g, 'i')
+      .replace(/İ/g, 'I')
+      .replace(/[^a-zA-Z0-9._-]+/g, '_')
+      .replace(/^_+|_+$/g, '') || 'file';
+  const uniqueFileName = `${uniquePrefix}-${safeFileName}`;
 
   const command = new PutObjectCommand({
     Bucket: bucketName,

@@ -15,7 +15,8 @@ const router = Router();
 
 const upload = multer({
     storage: multer.memoryStorage(),
-    limits: { fileSize: 20 * 1024 * 1024 }
+    limits: { fileSize: 20 * 1024 * 1024 },
+    defParamCharset: 'utf8'
 });
 
 import IORedis from 'ioredis';
@@ -67,13 +68,15 @@ router.post('/upload', authMiddleware, upload.single('file'), async (req, res) =
     if (hashExist) {
         throw new AppError("This file already exists!", 409);
     }
-    const uploadedFile = await uploadFile(req.file.buffer, req.file.originalname, req.file.mimetype);
+    // macOS NFD dosya adlarını NFC'ye normalize ederek arama ve görüntüleme tutarlılığı sağla
+    const normalizedOriginalName = req.file.originalname.normalize('NFC');
+    const uploadedFile = await uploadFile(req.file.buffer, normalizedOriginalName, req.file.mimetype);
 
     let createdDoc: any = null;
 
     try {
         createdDoc = await db.orm.public.Document.create({
-            title: req.file.originalname,
+            title: normalizedOriginalName,
             url: uploadedFile,
             hash: hash,
             size: req.file.buffer.length,
